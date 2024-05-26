@@ -60,7 +60,6 @@ TEST(boardConstructorTest, nondefaultBoardData)
     int counter = 0;
     Board brd(30, 30);
     char** data = brd.getBoardData();
-    // for default constructor there should be 9x9=81 tiles
     for (int i = 0; i < brd.getHeight(); i++) {
         for (int j = 0; j < brd.getWidth(); j++) {
             if (data[i][j] == '.')  counter++;
@@ -73,7 +72,6 @@ TEST(boardConstructorTest, nondefaultBoardData)
     int counter = 0;
     Board brd(24, 15);
     char** data = brd.getBoardData();
-    // for default constructor there should be 9x9=81 tiles
     for (int i = 0; i < brd.getHeight(); i++) {
         for (int j = 0; j < brd.getWidth(); j++) {
             if (data[i][j] == '.')  counter++;
@@ -90,4 +88,28 @@ TEST(isMineTest, tileAssertion)
     ASSERT_EQ(brd.board_data[2][11], 'X');
     brd.placeSingleMine(27, 11);
     ASSERT_EQ(brd.board_data[27][11], 'X');
+    brd.placeSingleMine(22, 5);
+    ASSERT_EQ(brd.board_data[22][5], 'X');
+    ASSERT_EQ(brd.board_data[22][4], '.');
+}
+
+TEST(isMineTest, tileAssertionInvalid)
+{
+    Board brd(15, 17);
+    EXPECT_THROW(brd.placeSingleMine(15, 16), InvalidCoordinateException);
+    EXPECT_THROW(brd.placeSingleMine(14, 17), InvalidCoordinateException);
+    EXPECT_THROW(brd.placeSingleMine(-1, 14), InvalidCoordinateException);
+}
+
+TEST(countMinesTest, tileAssertion)
+{
+    Board brd(10, 13);
+    brd.placeSingleMine(9, 11);
+    brd.placeSingleMine(1, 4);
+    brd.placeSingleMine(5, 7);
+    ASSERT_EQ(brd.countMines(), 3);
+    brd.placeSingleMine(9, 12);
+    ASSERT_EQ(brd.countMines(), 4);
+    brd.placeSingleMine(1, 4);
+    ASSERT_EQ(brd.countMines(), 4);
 }

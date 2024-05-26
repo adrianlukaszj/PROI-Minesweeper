@@ -6,6 +6,12 @@ public:
         : std::runtime_error(message) {}
 };
 
+class InvalidCoordinateException : public std::runtime_error {
+public:
+    InvalidCoordinateException(const std::string& message)
+        : std::runtime_error(message) {}
+};
+
 class Board
 {
     int width;
@@ -31,11 +37,11 @@ public:
     int getHeight() const;
     char** getBoardData() const;
 
+    int countMines();
     bool isMine(int row, int col);
 
     void placeSingleMine(int row, int col);
     void placeMines(int mines);
 
     friend std::ostream& operator<<(std::ostream& os, const Board& brd);
-
 };
