@@ -1,5 +1,4 @@
 #include <iostream>
-#include <vector>
 
 class InvalidDimensionException : public std::runtime_error {
 public:
@@ -13,22 +12,24 @@ class Board
     int height;
 
 public:
-    std::vector<std::vector<char>> board_data = {};
+    char** board_data;
     Board(int w = 9, int h = 9) : width(w), height(h) {
         if ((width < 9 || width > 30) || (height < 9 || height > 30)) {
             throw InvalidDimensionException("Width / height invalid. Expected dimensions 9-30.");
         }
         // board_data.resize(height, std::vector<char>(width, '.'));
-        std::vector<char> row = {};
-        for (int j = 1; j <= width; j++) {
-                row.push_back('.');
+        board_data = new char*[height + 1];
+        for (int i = 0; i <= height; i++) {
+            board_data[i] = new char[width + 1];
+            for (int j = 0; j <= width; j++) {
+                board_data[i][j] = '.';
             }
-        for (int i = 1; i <= height; i++) {board_data.push_back(row);}
+        }
     }
 
-    int getWidth();
-    int getHeight();
-    std::vector<std::vector<char>> getBoardData();
+    int getWidth() const;
+    int getHeight() const;
+    char** getBoardData() const;
 
     bool isMine(int row, int col);
     void placeMines(int mines);

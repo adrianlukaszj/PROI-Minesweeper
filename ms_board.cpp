@@ -1,13 +1,11 @@
 #include <iostream>
-#include <vector>
 #include "ms_board.h"
 
-int Board::getWidth() {return width;}
-int Board::getHeight() {return height;}
-std::vector<std::vector<char>> Board::getBoardData() {return board_data;}
+int Board::getWidth() const {return width;}
+int Board::getHeight() const {return height;}
+char** Board::getBoardData() const {return board_data;}
 
-bool Board::isMine(int row, int col)
-{
+bool Board::isMine(int row, int col) {
     return 1;
 }
 
@@ -18,9 +16,9 @@ void Board::placeMines(int mines)
 
 std::ostream& operator<<(std::ostream& os, const Board& brd)
 {
-    for (const auto& row : brd.board_data) {
-        for (const auto& cell : row) {
-            os << cell << ' ';
+    for (int i = 0; i < brd.getHeight(); i++) {
+        for (int j = 0; j < brd.getWidth(); j++) {
+            os << brd.board_data[i][j] << ' ';
         }
         os << '\n';
     }

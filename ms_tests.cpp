@@ -1,5 +1,4 @@
 #include <iostream>
-#include <vector>
 #include "ms_board.h"
 #include <gtest/gtest.h>
 
@@ -17,11 +16,13 @@ TEST(boardConstructorTest, validConstructor)
         ASSERT_EQ(brd.getWidth(), 9);
         ASSERT_EQ(brd.getHeight(), 12);
     }
+
     {
         Board brd(24, 9);
         ASSERT_EQ(brd.getWidth(), 24);
         ASSERT_EQ(brd.getHeight(), 9);
     }
+
     {
         Board brd(30, 30);
         ASSERT_EQ(brd.getWidth(), 30);
@@ -41,7 +42,43 @@ TEST(boardConstructorTest, invalidConstructor)
 
 TEST(boardConstructorTest, defaultBoardData)
 {
+    int counter = 0;
     Board brd;
-    std::vector<std::vector<char>> data = brd.getBoardData();
+    char** data = brd.getBoardData();
     // for default constructor there should be 9x9=81 tiles
+    for (int i = 0; i < brd.getHeight(); i++) {
+        for (int j = 0; j < brd.getWidth(); j++) {
+            if (data[i][j] == '.')  counter++;
+        }
+    }
+    ASSERT_EQ(counter, 81);
+}
+
+TEST(boardConstructorTest, nondefaultBoardData)
+{
+    {
+    int counter = 0;
+    Board brd(30, 30);
+    char** data = brd.getBoardData();
+    // for default constructor there should be 9x9=81 tiles
+    for (int i = 0; i < brd.getHeight(); i++) {
+        for (int j = 0; j < brd.getWidth(); j++) {
+            if (data[i][j] == '.')  counter++;
+        }
+    }
+    ASSERT_EQ(counter, 900);
+    }
+
+    {
+    int counter = 0;
+    Board brd(15, 24);
+    char** data = brd.getBoardData();
+    // for default constructor there should be 9x9=81 tiles
+    for (int i = 0; i < brd.getHeight(); i++) {
+        for (int j = 0; j < brd.getWidth(); j++) {
+            if (data[i][j] == '.')  counter++;
+        }
+    }
+    ASSERT_EQ(counter, 360);
+    }
 }
