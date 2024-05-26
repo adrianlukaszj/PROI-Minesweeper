@@ -13,7 +13,7 @@ class Board
 
 public:
     char** board_data;
-    Board(int w = 9, int h = 9) : width(w), height(h) {
+    Board(int h = 9, int w = 9) : width(w), height(h) {
         if ((width < 9 || width > 30) || (height < 9 || height > 30)) {
             throw InvalidDimensionException("Width / height invalid. Expected dimensions 9-30.");
         }
@@ -32,9 +32,10 @@ public:
     char** getBoardData() const;
 
     bool isMine(int row, int col);
+
+    void placeSingleMine(int row, int col);
     void placeMines(int mines);
 
     friend std::ostream& operator<<(std::ostream& os, const Board& brd);
-    void printBoard();
 
 };

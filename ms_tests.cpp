@@ -12,13 +12,13 @@ TEST(boardConstructorTest, defaultConstructor)
 TEST(boardConstructorTest, validConstructor)
 {
     {
-        Board brd(9, 12);
+        Board brd(12, 9);
         ASSERT_EQ(brd.getWidth(), 9);
         ASSERT_EQ(brd.getHeight(), 12);
     }
 
     {
-        Board brd(24, 9);
+        Board brd(9, 24);
         ASSERT_EQ(brd.getWidth(), 24);
         ASSERT_EQ(brd.getHeight(), 9);
     }
@@ -71,7 +71,7 @@ TEST(boardConstructorTest, nondefaultBoardData)
 
     {
     int counter = 0;
-    Board brd(15, 24);
+    Board brd(24, 15);
     char** data = brd.getBoardData();
     // for default constructor there should be 9x9=81 tiles
     for (int i = 0; i < brd.getHeight(); i++) {
@@ -81,4 +81,13 @@ TEST(boardConstructorTest, nondefaultBoardData)
     }
     ASSERT_EQ(counter, 360);
     }
+}
+
+TEST(isMineTest, tileAssertion)
+{
+    Board brd(28, 12);
+    brd.placeSingleMine(2, 11);
+    ASSERT_EQ(brd.board_data[2][11], 'X');
+    brd.placeSingleMine(27, 11);
+    ASSERT_EQ(brd.board_data[27][11], 'X');
 }

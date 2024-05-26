@@ -6,12 +6,18 @@ int Board::getHeight() const {return height;}
 char** Board::getBoardData() const {return board_data;}
 
 bool Board::isMine(int row, int col) {
-    return 1;
+    if (board_data[row][col] == 'X') return 1;
+    return 0;
 }
 
 void Board::placeMines(int mines)
 {
 
+}
+
+void Board::placeSingleMine(int row, int col) {
+    if (row < 0 || row > height - 1 || col < 0 || col > width - 1) throw InvalidDimensionException("Coordinate out of range.");
+    board_data[row][col] = 'X';
 }
 
 std::ostream& operator<<(std::ostream& os, const Board& brd)
@@ -23,8 +29,4 @@ std::ostream& operator<<(std::ostream& os, const Board& brd)
         os << '\n';
     }
     return os;
-}
-void Board::printBoard()
-{
-    std::cout << this;
 }
