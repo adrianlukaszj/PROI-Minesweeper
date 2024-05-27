@@ -1,4 +1,5 @@
 #include <iostream>
+#include <random>
 #include "ms_board.h"
 #include <gtest/gtest.h>
 
@@ -112,4 +113,22 @@ TEST(countMinesTest, tileAssertion)
     ASSERT_EQ(brd.countMines(), 4);
     brd.placeSingleMine(1, 4);
     ASSERT_EQ(brd.countMines(), 4);
+}
+
+TEST(placeMinesTest, smallAmountOfMines)
+{
+    {
+        Board brd;
+        brd.placeMines(4);
+        ASSERT_EQ(brd.countMines(), 4);
+        brd.placeMines(7); // this also checks if clearBoard() functions properly
+        ASSERT_EQ(brd.countMines(), 7);
+        brd.placeMines(9);
+        ASSERT_EQ(brd.countMines(), 9);
+    }
+    {
+        Board brd(30, 30);
+        brd.placeMines(25);
+        ASSERT_EQ(brd.countMines(), 25);
+    }
 }
