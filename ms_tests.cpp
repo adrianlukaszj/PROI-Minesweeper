@@ -153,3 +153,28 @@ TEST(countAdjacentMinesTest, tileAssertion)
         ASSERT_EQ(brd.countAdjacentMines(12, 12), 8);
     }
 }
+
+TEST(countAdjacentMinesTest, assertionWithBoardClear)
+{
+    Board brd(15, 15);
+    brd.placeSingleMine(13, 13);
+    brd.placeSingleMine(13, 12);
+    brd.placeSingleMine(12, 13);
+    ASSERT_EQ(brd.countAdjacentMines(12, 12), 3);
+    brd.clearBoard();
+    ASSERT_EQ(brd.countAdjacentMines(12, 12), 0);
+}
+
+TEST(updateTileTest, tileAssertion)
+{
+    Board brd(12, 10);
+    brd.placeSingleMine(11, 9);
+    ASSERT_EQ(brd.isMine(11, 9), true);
+    brd.updateTile(11, 9);
+    ASSERT_EQ(brd.isMine(11, 9), true);
+    brd.updateTile(11, 8);
+    ASSERT_EQ(brd.getTile(11, 8), '1'); // from now on I will be using getTile function to get chars on tiles.
+    brd.placeSingleMine(11, 7);
+    brd.updateTile(11, 8);
+    ASSERT_EQ(brd.getTile(11, 8), '2');
+}

@@ -17,6 +17,7 @@ class Board
 {
     int width;
     int height;
+    bool updated = false;
 
 public:
     char** board_data;
@@ -37,6 +38,7 @@ public:
 
     int getWidth() const; // return width of board
     int getHeight() const; // return height of board
+    char getTile(int row, int col);
     char** getBoardData() const; // return all tiles on board
 
     int countMines(); // return count of how many mines are on a board
@@ -45,9 +47,14 @@ public:
     bool isValidTile(int row, int col); // return if a tile exists on a board
 
     void placeSingleMine(int row, int col); // place a mine at specified coordinates
+    void placeMineUpdate(int row, int col); // place a mine and update the board
     void placeMines(int mineCount); // place mines randomly using placeSingleMine function (int mines can change according to chosen difficulty)
-    void updateBoardInfo(); // update tiles based on the amount of mines adjacent to it
+    void randomizeBoard(int mineCount); // place mines randomly and update the board
+
+    void updateTile(int row, int col); // update a single tile based on the amount of mines adjacent to it
+    void updateBoardInfo(); // update tiles based on the amount of mines adjacent to it if current board wasn't updated yet
     void clearBoard(); // empty the board out of all mines or numbers, so that it consists only '.' tiles
+    void clearUpdate(); // empty the board out of all numbers, but leave mines where they are.
 
     friend std::ostream& operator<<(std::ostream& os, const Board& brd); // print out board_data
 };

@@ -14,14 +14,14 @@ Board::~Board() {
 }
 
 bool Board::isMine(int row, int col) {
-    if (board_data[row][col] == 'X') return 1;
-    return 0;
+    if (board_data[row][col] == 'X') return true;
+    return false;
 }
 
 bool Board::isValidTile(int row, int col)
 {
-    bool res = 1;
-    if (row < 0 || row >= height || col < 0 || col >= width) res = 0;
+    bool res = true;
+    if (row < 0 || row >= height || col < 0 || col >= width) res = false;
     return res;
 }
 
@@ -83,6 +83,41 @@ void Board::clearBoard()
             board_data[i][j] = '.';
         }
     }
+    updated = 0;
+}
+
+void Board::clearUpdate()
+{
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            if (board_data[i][j] != '.' && board_data[i][j] != 'X') board_data[i][j] = '.';
+        }
+    }
+    updated = 0;
+}
+
+void Board::updateTile(int row, int col)
+{
+    if (!isValidTile(row, col)) return;
+    int mineCount = countAdjacentMines(row, col);
+    if (mineCount == 0 || board_data[row][col] == 'X') return;
+    char countChar = mineCount + '0';
+    board_data[row][col] = countChar;
+}
+
+void Board::updateBoardInfo()
+{
+
+}
+
+void Board::placeMineUpdate(int row, int col)
+{
+
+}
+
+void Board::randomizeBoard(int mineCount)
+{
+
 }
 
 std::ostream& operator<<(std::ostream& os, const Board& brd)
@@ -94,4 +129,9 @@ std::ostream& operator<<(std::ostream& os, const Board& brd)
         os << '\n';
     }
     return os;
+}
+
+char Board::getTile(int row, int col){
+    if (isValidTile(row, col)) return board_data[row][col];
+    throw InvalidCoordinateException("Coordinate out of range.");
 }
