@@ -27,54 +27,50 @@ bool Board::isValidTile(int row, int col)
 
 int Board::countMines()
 {
-    int counter = 0;
-    for (int i = 0; i < getHeight(); i++) {
-        for (int j = 0; j < getWidth(); j++) {
-            if (board_data[i][j] == 'X') counter++;
-        }
-    }
-    return counter;
+    return mineCount;
 }
 
 int Board::countAdjacentMines(int row, int col)
 {
     // order of checking directions : NW, W, SW, S, SE, E, NE, N
-    int mineCounter = 0;
+    int mCounter = 0;
     int xDir[8] = {-1, -1, -1, 0, 1, 1, 1, 0};
     int yDir[8] = {-1, 0, 1, 1, 1, 0, -1, -1};
 
     for (int idx = 0; idx < 8; idx++) {
             int newRow = row + xDir[idx];
             int newCol = col + yDir[idx];
-            if (isValidTile(newRow, newCol) && board_data[newRow][newCol] == 'X') mineCounter++;
+            if (isValidTile(newRow, newCol) && board_data[newRow][newCol] == 'X') mCounter++;
     }
-    return mineCounter;
+    return mCounter;
 }
 
-void Board::placeMines(int mineCount)
+void Board::placeMines(int mCount)
 {
     clearBoard(); // first clear the board in order to set-up new mines
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<> wDistr(0, width - 1);
     std::uniform_int_distribution<> hDistr(0, height - 1);
-    for (int i = 0; i < mineCount; i++) {
-        bool minePlaced = 0;
-        while (minePlaced != 1) {
+    for (int i = 0; i < mCount; i++) {
+        bool minePlaced = false;
+        while (minePlaced != true) {
             int randomCol = wDistr(gen);
             int randomRow = hDistr(gen);
             if (board_data[randomRow][randomCol] == '.') {
                 placeSingleMine(randomRow, randomCol);
-                minePlaced = 1;
+                minePlaced = true;
             }
         }
     }
+    mineCount = mCount;
 }
 
 void Board::placeSingleMine(int row, int col) {
     if (!isValidTile(row, col)) throw InvalidCoordinateException("Coordinate out of range.");
     if (board_data[row][col] == 'X') return;
     board_data[row][col] = 'X';
+    mineCount++;
 }
 
 void Board::clearBoard()
@@ -84,6 +80,7 @@ void Board::clearBoard()
             board_data[i][j] = '.';
         }
     }
+    mineCount = 0;
 }
 
 void Board::clearUpdate()
@@ -120,11 +117,12 @@ void Board::placeMineUpdate(int row, int col)
     updateBoardInfo();
 }
 
-void Board::randomizeBoard(int mineCount)
+void Board::randomizeBoard(int mCount)
 {
     clearBoard();
-    placeMines(mineCount);
+    placeMines(mCount);
     updateBoardInfo();
+    mineCount = mCount;
 }
 
 std::ostream& operator<<(std::ostream& os, const Board& brd)
@@ -141,4 +139,36 @@ std::ostream& operator<<(std::ostream& os, const Board& brd)
 char Board::getTile(int row, int col){
     if (isValidTile(row, col)) return board_data[row][col];
     throw InvalidCoordinateException("Coordinate out of range.");
+}
+
+std::ostream& operator<<(std::ostream& os, const Coord& coord)
+{
+    os << "(" << coord.x << ", " << coord.y << ") ";
+    return os;
+}
+
+Coord* Board::findAllMines() const
+{
+    int counter = 0;
+    Coord* mineCoordinates = new Coord[mineCount];
+        for (int i = 0; i < getHeight(); i++) {
+            for (int j = 0; j < getWidth(); j++) {
+                if (board_data[i][j] == 'X') {
+                    mineCoordinates[counter].y = i;
+                    mineCoordinates[counter].x = j;
+                    counter++;
+                }
+            if (counter == mineCount) return mineCoordinates;
+        }
+    }
+    return mineCoordinates;
+}
+
+void Board::printAllMineCoordinates() const
+{
+    if (mineCount == 0) return;
+    Coord* mineCoordinates = findAllMines();
+    for (int c = 0; c < mineCount; c++) {
+        std::cout << mineCoordinates[c];
+    }
 }

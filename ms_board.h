@@ -13,10 +13,17 @@ public:
         : std::runtime_error(message) {}
 };
 
+struct Coord {
+    int x;
+    int y;
+
+    friend std::ostream& operator<<(std::ostream& os, const Coord& brd);
+};
 class Board
 {
     int width;
     int height;
+    int mineCount = 0;
 
 public:
     char** board_data;
@@ -44,6 +51,9 @@ public:
     int countAdjacentMines(int row, int col); // return the count of how many mines are adjacent to a tile
     bool isMine(int row, int col); // return true if tile on (x, y) is a mine
     bool isValidTile(int row, int col); // return if a tile exists on a board
+
+    Coord* findAllMines() const;
+    void printAllMineCoordinates() const;
 
     void placeSingleMine(int row, int col); // place a mine at specified coordinates
     void placeMineUpdate(int row, int col); // place a mine and update the board

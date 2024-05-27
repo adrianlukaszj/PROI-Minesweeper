@@ -206,13 +206,23 @@ TEST(updateBoardInfoTest, tileAssertion)
 
 }
 
-int main()
+TEST(updateBoardInfoTest, randMineCoordinateTest)
+{
+    Board brd(21, 20);
+    brd.randomizeBoard(3);
+    ASSERT_EQ(brd.countMines(), 3);
+    Coord* coords = brd.findAllMines();
+    for (int i = 0; i < 3; i++) {
+        ASSERT_EQ(brd.isMine(coords[i].y, coords[i].x), true); // this checks findAllMines functioniality
+    }
+}
+/* int main()
 {
     Board brd(10, 10);
     brd.placeSingleMine(2, 4);
     brd.placeSingleMine(3, 5);
     brd.placeSingleMine(2, 3);
     brd.placeSingleMine(3, 3);
-    brd.updateBoardInfo();
-    std::cout << brd;
-}
+    brd.printAllMineCoordinates();
+    //std::cout << brd;
+} */
