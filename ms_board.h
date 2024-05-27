@@ -1,6 +1,9 @@
 #include <iostream>
 #include <random>
 
+#define EMPTY_TILE '.'
+#define MINE_TILE 'X'
+
 class InvalidDimensionException : public std::runtime_error {
 public:
     InvalidDimensionException(const std::string& message)
@@ -36,7 +39,7 @@ public:
         for (int i = 0; i <= height; i++) {
             board_data[i] = new char[width + 1];
             for (int j = 0; j <= width; j++) {
-                board_data[i][j] = '.';
+                board_data[i][j] = EMPTY_TILE;
             }
         }
     }

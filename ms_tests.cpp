@@ -3,6 +3,9 @@
 #include "ms_board.h"
 #include <gtest/gtest.h>
 
+#define EMPTY_TILE '.'
+#define MINE_TILE 'X'
+
 TEST(boardConstructorTest, defaultConstructor)
 {
     Board brd;
@@ -49,7 +52,7 @@ TEST(boardConstructorTest, defaultBoardData)
     // for default constructor there should be 9x9=81 tiles
     for (int i = 0; i < brd.getHeight(); i++) {
         for (int j = 0; j < brd.getWidth(); j++) {
-            if (data[i][j] == '.')  counter++;
+            if (data[i][j] == EMPTY_TILE)  counter++;
         }
     }
     ASSERT_EQ(counter, 81);
@@ -63,7 +66,7 @@ TEST(boardConstructorTest, nondefaultBoardData)
     char** data = brd.getBoardData();
     for (int i = 0; i < brd.getHeight(); i++) {
         for (int j = 0; j < brd.getWidth(); j++) {
-            if (data[i][j] == '.')  counter++;
+            if (data[i][j] == EMPTY_TILE)  counter++;
         }
     }
     ASSERT_EQ(counter, 900);
@@ -75,7 +78,7 @@ TEST(boardConstructorTest, nondefaultBoardData)
     char** data = brd.getBoardData();
     for (int i = 0; i < brd.getHeight(); i++) {
         for (int j = 0; j < brd.getWidth(); j++) {
-            if (data[i][j] == '.')  counter++;
+            if (data[i][j] == EMPTY_TILE)  counter++;
         }
     }
     ASSERT_EQ(counter, 360);
@@ -86,12 +89,12 @@ TEST(isMineTest, tileAssertion)
 {
     Board brd(28, 12);
     brd.placeSingleMine(2, 11);
-    ASSERT_EQ(brd.board_data[2][11], 'X');
+    ASSERT_EQ(brd.board_data[2][11], MINE_TILE);
     brd.placeSingleMine(27, 11);
-    ASSERT_EQ(brd.board_data[27][11], 'X');
+    ASSERT_EQ(brd.board_data[27][11], MINE_TILE);
     brd.placeSingleMine(22, 5);
-    ASSERT_EQ(brd.board_data[22][5], 'X');
-    ASSERT_EQ(brd.board_data[22][4], '.');
+    ASSERT_EQ(brd.board_data[22][5], MINE_TILE);
+    ASSERT_EQ(brd.board_data[22][4], EMPTY_TILE);
 }
 
 TEST(isMineTest, tileAssertionInvalid)
@@ -179,7 +182,7 @@ TEST(updateTileTest, tileAssertionClearUpdate)
     ASSERT_EQ(brd.getTile(11, 8), '2');
     brd.clearUpdate();
     ASSERT_EQ(brd.isMine(11, 9), true);
-    ASSERT_EQ(brd.getTile(11, 8), '.');
+    ASSERT_EQ(brd.getTile(11, 8), EMPTY_TILE);
 }
 
 TEST(placeMineUpdateTest, test1)
@@ -209,13 +212,31 @@ TEST(updateBoardInfoTest, tileAssertion)
 TEST(updateBoardInfoTest, randMineCoordinateTest)
 {
     Board brd(21, 20);
-    brd.randomizeBoard(3);
+    brd.randomizeBoard(3); // this checks randomizeBoard functionality
     ASSERT_EQ(brd.countMines(), 3);
     Coord* coords = brd.findAllMines();
     for (int i = 0; i < 3; i++) {
         ASSERT_EQ(brd.isMine(coords[i].y, coords[i].x), true); // this checks findAllMines functioniality
     }
 }
+
+TEST(updateBoardInfoTest, placeMinesTest)
+{
+    Board brd(26, 28);
+    brd.placeMines(6);
+    brd.updateBoardInfo();
+    Coord* coords = brd.findAllMines();
+    for (int i = 0; i < 3; i++) {
+        ASSERT_EQ(brd.isMine(coords[i].y, coords[i].x), true); // this checks findAllMines functioniality
+    }
+    brd.clearBoard();
+    brd.placeSingleMine(2, 3);
+    ASSERT_EQ(brd.getTile(2, 2), EMPTY_TILE);
+    brd.updateBoardInfo();
+    ASSERT_EQ(brd.getTile(3, 3), '1');
+}
+
+
 /* int main()
 {
     Board brd(10, 10);

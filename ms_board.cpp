@@ -2,6 +2,9 @@
 #include <random>
 #include "ms_board.h"
 
+#define EMPTY_TILE '.'
+#define MINE_TILE 'X'
+
 int Board::getWidth() const {return width;}
 int Board::getHeight() const {return height;}
 char** Board::getBoardData() const {return board_data;}
@@ -14,7 +17,7 @@ Board::~Board() {
 }
 
 bool Board::isMine(int row, int col) {
-    if (board_data[row][col] == 'X') return true;
+    if (board_data[row][col] == MINE_TILE) return true;
     return false;
 }
 
@@ -40,7 +43,7 @@ int Board::countAdjacentMines(int row, int col)
     for (int idx = 0; idx < 8; idx++) {
             int newRow = row + xDir[idx];
             int newCol = col + yDir[idx];
-            if (isValidTile(newRow, newCol) && board_data[newRow][newCol] == 'X') mCounter++;
+            if (isValidTile(newRow, newCol) && board_data[newRow][newCol] == MINE_TILE) mCounter++;
     }
     return mCounter;
 }
@@ -57,7 +60,7 @@ void Board::placeMines(int mCount)
         while (minePlaced != true) {
             int randomCol = wDistr(gen);
             int randomRow = hDistr(gen);
-            if (board_data[randomRow][randomCol] == '.') {
+            if (board_data[randomRow][randomCol] == EMPTY_TILE) {
                 placeSingleMine(randomRow, randomCol);
                 minePlaced = true;
             }
@@ -68,8 +71,8 @@ void Board::placeMines(int mCount)
 
 void Board::placeSingleMine(int row, int col) {
     if (!isValidTile(row, col)) throw InvalidCoordinateException("Coordinate out of range.");
-    if (board_data[row][col] == 'X') return;
-    board_data[row][col] = 'X';
+    if (board_data[row][col] == MINE_TILE) return;
+    board_data[row][col] = MINE_TILE;
     mineCount++;
 }
 
@@ -77,7 +80,7 @@ void Board::clearBoard()
 {
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
-            board_data[i][j] = '.';
+            board_data[i][j] = EMPTY_TILE;
         }
     }
     mineCount = 0;
@@ -87,7 +90,7 @@ void Board::clearUpdate()
 {
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
-            if (board_data[i][j] != '.' && board_data[i][j] != 'X') board_data[i][j] = '.';
+            if (board_data[i][j] != EMPTY_TILE && board_data[i][j] != MINE_TILE) board_data[i][j] = EMPTY_TILE;
         }
     }
 }
@@ -96,7 +99,7 @@ void Board::updateTile(int row, int col)
 {
     if (!isValidTile(row, col)) return;
     int mineCount = countAdjacentMines(row, col);
-    if (mineCount == 0 || board_data[row][col] == 'X') return;
+    if (mineCount == 0 || board_data[row][col] == MINE_TILE) return;
     char countChar = mineCount + '0';
     board_data[row][col] = countChar;
 }
@@ -112,7 +115,7 @@ void Board::updateBoardInfo()
 
 void Board::placeMineUpdate(int row, int col)
 {
-    if (!isValidTile(row, col) || board_data[row][col] == 'X') return;
+    if (!isValidTile(row, col) || board_data[row][col] == MINE_TILE) return;
     placeSingleMine(row, col);
     updateBoardInfo();
 }
@@ -153,7 +156,7 @@ Coord* Board::findAllMines() const
     Coord* mineCoordinates = new Coord[mineCount];
         for (int i = 0; i < getHeight(); i++) {
             for (int j = 0; j < getWidth(); j++) {
-                if (board_data[i][j] == 'X') {
+                if (board_data[i][j] == MINE_TILE) {
                     mineCoordinates[counter].y = i;
                     mineCoordinates[counter].x = j;
                     counter++;
