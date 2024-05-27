@@ -73,6 +73,7 @@ void Board::placeMines(int mineCount)
 
 void Board::placeSingleMine(int row, int col) {
     if (!isValidTile(row, col)) throw InvalidCoordinateException("Coordinate out of range.");
+    if (board_data[row][col] == 'X') return;
     board_data[row][col] = 'X';
 }
 
@@ -83,7 +84,6 @@ void Board::clearBoard()
             board_data[i][j] = '.';
         }
     }
-    updated = 0;
 }
 
 void Board::clearUpdate()
@@ -93,7 +93,6 @@ void Board::clearUpdate()
             if (board_data[i][j] != '.' && board_data[i][j] != 'X') board_data[i][j] = '.';
         }
     }
-    updated = 0;
 }
 
 void Board::updateTile(int row, int col)
@@ -107,17 +106,25 @@ void Board::updateTile(int row, int col)
 
 void Board::updateBoardInfo()
 {
-
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            updateTile(i, j);
+        }
+    }
 }
 
 void Board::placeMineUpdate(int row, int col)
 {
-
+    if (!isValidTile(row, col) || board_data[row][col] == 'X') return;
+    placeSingleMine(row, col);
+    updateBoardInfo();
 }
 
 void Board::randomizeBoard(int mineCount)
 {
-
+    clearBoard();
+    placeMines(mineCount);
+    updateBoardInfo();
 }
 
 std::ostream& operator<<(std::ostream& os, const Board& brd)

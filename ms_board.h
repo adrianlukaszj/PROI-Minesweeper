@@ -17,7 +17,6 @@ class Board
 {
     int width;
     int height;
-    bool updated = false;
 
 public:
     char** board_data;

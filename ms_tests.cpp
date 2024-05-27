@@ -165,7 +165,7 @@ TEST(countAdjacentMinesTest, assertionWithBoardClear)
     ASSERT_EQ(brd.countAdjacentMines(12, 12), 0);
 }
 
-TEST(updateTileTest, tileAssertion)
+TEST(updateTileTest, tileAssertionClearUpdate)
 {
     Board brd(12, 10);
     brd.placeSingleMine(11, 9);
@@ -177,4 +177,42 @@ TEST(updateTileTest, tileAssertion)
     brd.placeSingleMine(11, 7);
     brd.updateTile(11, 8);
     ASSERT_EQ(brd.getTile(11, 8), '2');
+    brd.clearUpdate();
+    ASSERT_EQ(brd.isMine(11, 9), true);
+    ASSERT_EQ(brd.getTile(11, 8), '.');
+}
+
+TEST(placeMineUpdateTest, test1)
+{
+    Board brd;
+    brd.placeMineUpdate(6, 7);
+    brd.placeMineUpdate(6, 6);
+    ASSERT_EQ(brd.countAdjacentMines(7, 7), 2);
+    ASSERT_EQ(brd.getTile(7, 7), '2');
+    brd.placeMineUpdate(7, 7);
+    ASSERT_EQ(brd.countAdjacentMines(8, 8), 1);
+    ASSERT_EQ(brd.getTile(8, 8), '1');
+    ASSERT_EQ(brd.getTile(7, 6), '3');
+}
+
+TEST(updateBoardInfoTest, tileAssertion)
+{
+    Board brd(10, 10);
+    brd.placeSingleMine(2, 4);
+    brd.placeSingleMine(5, 7);
+    brd.placeSingleMine(2, 3);
+    brd.placeSingleMine(3, 5);
+    brd.updateBoardInfo();
+
+}
+
+int main()
+{
+    Board brd(10, 10);
+    brd.placeSingleMine(2, 4);
+    brd.placeSingleMine(3, 5);
+    brd.placeSingleMine(2, 3);
+    brd.placeSingleMine(3, 3);
+    brd.updateBoardInfo();
+    std::cout << brd;
 }
