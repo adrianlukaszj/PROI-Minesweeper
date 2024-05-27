@@ -18,6 +18,13 @@ bool Board::isMine(int row, int col) {
     return 0;
 }
 
+bool Board::isValidTile(int row, int col)
+{
+    bool res = 1;
+    if (row < 0 || row >= height || col < 0 || col >= width) res = 0;
+    return res;
+}
+
 int Board::countMines()
 {
     int counter = 0;
@@ -31,7 +38,17 @@ int Board::countMines()
 
 int Board::countAdjacentMines(int row, int col)
 {
-    return 0;
+    // order of checking directions : NW, W, SW, S, SE, E, NE, N
+    int mineCounter = 0;
+    int xDir[8] = {-1, -1, -1, 0, 1, 1, 1, 0};
+    int yDir[8] = {-1, 0, 1, 1, 1, 0, -1, -1};
+
+    for (int idx = 0; idx < 8; idx++) {
+            int newRow = row + xDir[idx];
+            int newCol = col + yDir[idx];
+            if (isValidTile(newRow, newCol) && board_data[newRow][newCol] == 'X') mineCounter++;
+    }
+    return mineCounter;
 }
 
 void Board::placeMines(int mineCount)
@@ -55,7 +72,7 @@ void Board::placeMines(int mineCount)
 }
 
 void Board::placeSingleMine(int row, int col) {
-    if (row < 0 || row > height - 1 || col < 0 || col > width - 1) throw InvalidCoordinateException("Coordinate out of range.");
+    if (!isValidTile(row, col)) throw InvalidCoordinateException("Coordinate out of range.");
     board_data[row][col] = 'X';
 }
 

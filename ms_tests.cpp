@@ -132,3 +132,24 @@ TEST(placeMinesTest, smallAmountOfMines)
         ASSERT_EQ(brd.countMines(), 25);
     }
 }
+
+TEST(countAdjacentMinesTest, tileAssertion)
+{
+    {
+        Board brd;
+        brd.placeSingleMine(1, 0); brd.placeSingleMine(0, 1);
+        ASSERT_EQ(brd.countAdjacentMines(0, 0), 2);
+    }
+    {
+        Board brd(15, 15);
+        brd.placeSingleMine(13, 13);
+        brd.placeSingleMine(13, 12);
+        brd.placeSingleMine(12, 13);
+        brd.placeSingleMine(11, 12);
+        brd.placeSingleMine(12, 11);
+        brd.placeSingleMine(11, 13);
+        brd.placeSingleMine(13, 11);
+        brd.placeSingleMine(11, 11);
+        ASSERT_EQ(brd.countAdjacentMines(12, 12), 8);
+    }
+}

@@ -42,6 +42,7 @@ public:
     int countMines(); // return count of how many mines are on a board
     int countAdjacentMines(int row, int col); // return the count of how many mines are adjacent to a tile
     bool isMine(int row, int col); // return true if tile on (x, y) is a mine
+    bool isValidTile(int row, int col); // return if a tile exists on a board
 
     void placeSingleMine(int row, int col); // place a mine at specified coordinates
     void placeMines(int mineCount); // place mines randomly using placeSingleMine function (int mines can change according to chosen difficulty)
