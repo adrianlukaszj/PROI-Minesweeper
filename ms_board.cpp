@@ -88,8 +88,6 @@ void Board::placeMines(int mCount) {
         int row = emptyTiles[i].y;
         int col = emptyTiles[i].x;
         placeSingleMine(row, col);
-
-        // Move the last element to the position of the placed mine and reduce the pool size
     }
 
     delete[] emptyTiles;
