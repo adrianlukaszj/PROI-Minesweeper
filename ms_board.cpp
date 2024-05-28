@@ -76,7 +76,7 @@ void Board::placeMines(int mCount) {
     clearBoard();
 
     Coord* emptyTiles = new Coord[width * height];
-    initEmptyTiles(emptyTiles);
+    initEmptyTiles(emptyTiles); // this will be used to ensure, that no coordinates will be rolled twice.
     int remainingTiles = width * height;
 
     std::random_device rd;

@@ -212,7 +212,6 @@ TEST(countAdjacentMinesTest, placeRandomMine)
     int bomb_x = coordinates[0].x;
     if (brd.isValidTile(bomb_y, bomb_x - 1)) ASSERT_EQ(brd.countAdjacentMines(bomb_y, bomb_x - 1), 1);
     else if (brd.isValidTile(bomb_y, bomb_x + 1)) ASSERT_EQ(brd.countAdjacentMines(bomb_y, bomb_x + 1), 1);
-    // this test is cursed
 }
 
 TEST(updateTileTest, tileAssertionClearUpdate)

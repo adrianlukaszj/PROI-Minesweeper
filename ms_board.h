@@ -34,6 +34,8 @@ class Board
     int height;
     int mineCount = 0;
 
+    void initEmptyTiles(Coord* emptyTiles); // ONLY FOR EFFICIENCY PURPOSES. used by placeMines function.
+
 public:
     char** board_data;
     Board(int h = 9, int w = 9) : width(w), height(h) {
@@ -49,11 +51,11 @@ public:
             }
         }
     }
-    ~Board();
+    ~Board(); // class Board destructor
 
     int getWidth() const; // return width of board
     int getHeight() const; // return height of board
-    char getTile(int row, int col);
+    char getTile(int row, int col); // return the char value of an existing tile
     char** getBoardData() const; // return all tiles on board
 
     int countMines(); // return count of how many mines are on a board
@@ -61,13 +63,12 @@ public:
     bool isMine(int row, int col); // return true if tile on (x, y) is a mine
     bool isValidTile(int row, int col); // return if a tile exists on a board
 
-    int countAllOfType(char type) const;
-    Coord* findAllOfType(char type) const;
-    void printAllOfType(char type) const;
+    int countAllOfType(char type) const; // count all tiles that have their char value equal to argument char
+    Coord* findAllOfType(char type) const; // find all tiles that have their char value equal to argument char
+    void printAllOfType(char type) const; // print coordinates of every tile that has the argument char value
 
     void placeSingleMine(int row, int col); // place a mine at specified coordinates
-    void placeMineUpdate(int row, int col); // place a mine and update the board
-    void initEmptyTiles(Coord* emptyTiles);
+    void placeMineUpdate(int row, int col); // place a mine at argument coordinates and update the board
     void placeMines(int mineCount); // place mines randomly using placeSingleMine function (int mines can change according to chosen difficulty)
     void randomizeBoard(int mineCount); // place mines randomly and update the board
 
