@@ -55,8 +55,8 @@ public:
     bool isMine(int row, int col); // return true if tile on (x, y) is a mine
     bool isValidTile(int row, int col); // return if a tile exists on a board
 
-    Coord* findAllMines() const;
-    void printAllMineCoordinates() const;
+    Coord* findAllOfType(char type) const;
+    void printAllOfType(char type) const;
 
     void placeSingleMine(int row, int col); // place a mine at specified coordinates
     void placeMineUpdate(int row, int col); // place a mine and update the board

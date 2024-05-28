@@ -136,6 +136,15 @@ TEST(placeMinesTest, smallAmountOfMines)
     }
 }
 
+/* TEST(placeMinesTest, bigAmountOfMines)
+{
+    {
+        Board brd;
+        brd.placeMines(52);
+        ASSERT_EQ(brd.countMines(52));
+    }
+}*/ // this test is commented, as for now I'm sure it will take too long.
+
 TEST(countAdjacentMinesTest, tileAssertion)
 {
     {
@@ -206,7 +215,6 @@ TEST(updateBoardInfoTest, tileAssertion)
     brd.placeSingleMine(2, 3);
     brd.placeSingleMine(3, 5);
     brd.updateBoardInfo();
-
 }
 
 TEST(updateBoardInfoTest, randMineCoordinateTest)
@@ -214,7 +222,7 @@ TEST(updateBoardInfoTest, randMineCoordinateTest)
     Board brd(21, 20);
     brd.randomizeBoard(3); // this checks randomizeBoard functionality
     ASSERT_EQ(brd.countMines(), 3);
-    Coord* coords = brd.findAllMines();
+    Coord* coords = brd.findAllOfType(MINE_TILE);
     for (int i = 0; i < 3; i++) {
         ASSERT_EQ(brd.isMine(coords[i].y, coords[i].x), true); // this checks findAllMines functioniality
     }
@@ -225,7 +233,7 @@ TEST(updateBoardInfoTest, placeMinesTest)
     Board brd(26, 28);
     brd.placeMines(6);
     brd.updateBoardInfo();
-    Coord* coords = brd.findAllMines();
+    Coord* coords = brd.findAllOfType(MINE_TILE);
     for (int i = 0; i < 3; i++) {
         ASSERT_EQ(brd.isMine(coords[i].y, coords[i].x), true); // this checks findAllMines functioniality
     }

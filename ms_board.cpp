@@ -17,6 +17,7 @@ Board::~Board() {
 }
 
 bool Board::isMine(int row, int col) {
+    if (!isValidTile(row, col)) throw InvalidCoordinateException("Checked tile is out of bounds.\n");
     if (board_data[row][col] == MINE_TILE) return true;
     return false;
 }
@@ -36,6 +37,7 @@ int Board::countMines()
 int Board::countAdjacentMines(int row, int col)
 {
     // order of checking directions : NW, W, SW, S, SE, E, NE, N
+    if (!isValidTile(row, col)) throw InvalidCoordinateException("Cannot count adjacent mines as tile is out of range.\n");
     int mCounter = 0;
     int xDir[8] = {-1, -1, -1, 0, 1, 1, 1, 0};
     int yDir[8] = {-1, 0, 1, 1, 1, 0, -1, -1};
@@ -70,7 +72,7 @@ void Board::placeMines(int mCount)
 }
 
 void Board::placeSingleMine(int row, int col) {
-    if (!isValidTile(row, col)) throw InvalidCoordinateException("Coordinate out of range.");
+    if (!isValidTile(row, col)) throw InvalidCoordinateException("Coordinate out of range.\n");
     if (board_data[row][col] == MINE_TILE) return;
     board_data[row][col] = MINE_TILE;
     mineCount++;
@@ -150,13 +152,13 @@ std::ostream& operator<<(std::ostream& os, const Coord& coord)
     return os;
 }
 
-Coord* Board::findAllMines() const
+Coord* Board::findAllOfType(char type) const
 {
     int counter = 0;
     Coord* mineCoordinates = new Coord[mineCount];
         for (int i = 0; i < getHeight(); i++) {
             for (int j = 0; j < getWidth(); j++) {
-                if (board_data[i][j] == MINE_TILE) {
+                if (board_data[i][j] == type) {
                     mineCoordinates[counter].y = i;
                     mineCoordinates[counter].x = j;
                     counter++;
@@ -167,11 +169,12 @@ Coord* Board::findAllMines() const
     return mineCoordinates;
 }
 
-void Board::printAllMineCoordinates() const
+void Board::printAllOfType(char type) const
 {
     if (mineCount == 0) return;
-    Coord* mineCoordinates = findAllMines();
+    Coord* mineCoordinates = findAllOfType(MINE_TILE);
     for (int c = 0; c < mineCount; c++) {
         std::cout << mineCoordinates[c];
     }
 }
+
