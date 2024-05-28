@@ -90,11 +90,15 @@ TEST(isMineTest, tileAssertion)
     Board brd(28, 12);
     brd.placeSingleMine(2, 11);
     ASSERT_EQ(brd.board_data[2][11], MINE_TILE);
+    ASSERT_EQ(brd.isMine(2, 11), true);
     brd.placeSingleMine(27, 11);
     ASSERT_EQ(brd.board_data[27][11], MINE_TILE);
+    ASSERT_EQ(brd.isMine(27, 11), true);
     brd.placeSingleMine(22, 5);
     ASSERT_EQ(brd.board_data[22][5], MINE_TILE);
+    ASSERT_EQ(brd.isMine(22, 5), true);
     ASSERT_EQ(brd.board_data[22][4], EMPTY_TILE);
+    ASSERT_EQ(brd.isMine(22, 4), false);
 }
 
 TEST(isMineTest, tileAssertionInvalid)
@@ -103,6 +107,7 @@ TEST(isMineTest, tileAssertionInvalid)
     EXPECT_THROW(brd.placeSingleMine(15, 16), InvalidCoordinateException);
     EXPECT_THROW(brd.placeSingleMine(14, 17), InvalidCoordinateException);
     EXPECT_THROW(brd.placeSingleMine(-1, 14), InvalidCoordinateException);
+    EXPECT_THROW(brd.isMine(15, 16), InvalidCoordinateException);
 }
 
 TEST(isValidTileTest, test1)
@@ -279,12 +284,20 @@ TEST(updateBoardInfoTest, placeMinesTest)
 
 TEST(randomizeBoardTest, test1)
 {
-    Board brd(23, 17);
-    brd.randomizeBoard(5);
-    ASSERT_EQ(brd.countAllOfType(MINE_TILE), 5);
-    brd.randomizeBoard(91);
-    ASSERT_EQ(brd.countAllOfType(MINE_TILE), 91);
-    ASSERT_EQ(brd.countMines(), 91);
+    {
+        Board brd(23, 17);
+        brd.randomizeBoard(5);
+        ASSERT_EQ(brd.countAllOfType(MINE_TILE), 5);
+        brd.randomizeBoard(91);
+        ASSERT_EQ(brd.countAllOfType(MINE_TILE), 91);
+        ASSERT_EQ(brd.countMines(), 91);
+    }
+    {
+        Board brd(30, 30);
+        brd.randomizeBoard(400);
+        ASSERT_EQ(brd.countAllOfType(MINE_TILE), 400);
+        ASSERT_EQ(brd.countMines(), 400);
+    }
 }
 
 
@@ -294,5 +307,8 @@ TEST(randomizeBoardTest, test1)
     brd.randomizeBoard(6);
     std::cout << brd << '\n';
     brd.randomizeBoard(90);
-    std::cout << brd;
+    std::cout << brd << '\n';
+    Board brd1(30, 30);
+    brd1.randomizeBoard(300);
+    std::cout << brd1 << '\n';
 } */
