@@ -105,6 +105,16 @@ TEST(isMineTest, tileAssertionInvalid)
     EXPECT_THROW(brd.placeSingleMine(-1, 14), InvalidCoordinateException);
 }
 
+TEST(isValidTileTest, test1)
+{
+    Board brd(16, 29);
+    EXPECT_EQ(brd.isValidTile(15, 29), false);
+    EXPECT_EQ(brd.isValidTile(15, 28), true);
+    EXPECT_EQ(brd.isValidTile(1, 0), true);
+    EXPECT_EQ(brd.isValidTile(0, 0), true);
+    EXPECT_EQ(brd.isValidTile(-1, 0), false);
+}
+
 TEST(countMinesTest, tileAssertion)
 {
     Board brd(10, 13);
@@ -136,14 +146,25 @@ TEST(placeMinesTest, smallAmountOfMines)
     }
 }
 
-/* TEST(placeMinesTest, bigAmountOfMines)
+TEST(placeMinesTest, bigAmountOfMines)
 {
     {
         Board brd;
         brd.placeMines(52);
-        ASSERT_EQ(brd.countMines(52));
+        ASSERT_EQ(brd.countMines(), 52);
+        ASSERT_EQ(brd.countAllOfType(MINE_TILE), 52);
     }
-}*/ // this test is commented, as for now I'm sure it will take too long.
+    {
+        Board brd(30, 30);
+        brd.placeMines(856);
+        ASSERT_EQ(brd.countMines(), 856);
+        ASSERT_EQ(brd.countAllOfType(MINE_TILE), 856);
+        brd.placeMines(898);
+        ASSERT_EQ(brd.countMines(), 898);
+        ASSERT_EQ(brd.countAllOfType(MINE_TILE), 898);
+        ASSERT_EQ(brd.countAllOfType(EMPTY_TILE), 2);
+    }
+}
 
 TEST(countAdjacentMinesTest, tileAssertion)
 {
@@ -175,6 +196,18 @@ TEST(countAdjacentMinesTest, assertionWithBoardClear)
     ASSERT_EQ(brd.countAdjacentMines(12, 12), 3);
     brd.clearBoard();
     ASSERT_EQ(brd.countAdjacentMines(12, 12), 0);
+}
+
+TEST(countAdjacentMinesTest, placeRandomMine)
+{
+    Board brd(12, 25);
+    brd.placeMines(1);
+    Coord* coordinates = brd.findAllOfType(MINE_TILE);
+    int bomb_y = coordinates[0].y;
+    int bomb_x = coordinates[0].x;
+    if (brd.isValidTile(bomb_y, bomb_x - 1)) ASSERT_EQ(brd.countAdjacentMines(bomb_y, bomb_x - 1), 1);
+    else if (brd.isValidTile(bomb_y, bomb_x + 1)) ASSERT_EQ(brd.countAdjacentMines(bomb_y, bomb_x + 1), 1);
+    // this test is cursed
 }
 
 TEST(updateTileTest, tileAssertionClearUpdate)
@@ -244,14 +277,22 @@ TEST(updateBoardInfoTest, placeMinesTest)
     ASSERT_EQ(brd.getTile(3, 3), '1');
 }
 
+TEST(randomizeBoardTest, test1)
+{
+    Board brd(23, 17);
+    brd.randomizeBoard(5);
+    ASSERT_EQ(brd.countAllOfType(MINE_TILE), 5);
+    brd.randomizeBoard(91);
+    ASSERT_EQ(brd.countAllOfType(MINE_TILE), 91);
+    ASSERT_EQ(brd.countMines(), 91);
+}
+
 
 /* int main()
 {
     Board brd(10, 10);
-    brd.placeSingleMine(2, 4);
-    brd.placeSingleMine(3, 5);
-    brd.placeSingleMine(2, 3);
-    brd.placeSingleMine(3, 3);
-    brd.printAllMineCoordinates();
-    //std::cout << brd;
+    brd.randomizeBoard(6);
+    std::cout << brd << '\n';
+    brd.randomizeBoard(90);
+    std::cout << brd;
 } */

@@ -67,6 +67,7 @@ public:
 
     void placeSingleMine(int row, int col); // place a mine at specified coordinates
     void placeMineUpdate(int row, int col); // place a mine and update the board
+    void initEmptyTiles(Coord* emptyTiles);
     void placeMines(int mineCount); // place mines randomly using placeSingleMine function (int mines can change according to chosen difficulty)
     void randomizeBoard(int mineCount); // place mines randomly and update the board
 

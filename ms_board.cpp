@@ -1,5 +1,6 @@
 #include <iostream>
 #include <random>
+#include <algorithm>
 #include "ms_board.h"
 
 #define EMPTY_TILE '.'
@@ -55,31 +56,43 @@ int Board::countAllOfType(char type) const
     int counter = 0;
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
-            if (board_data[i][j] == type) counter++;
+            if (board_data[i][j] == type) ++counter;
         }
     }
     return counter;
 }
 
-void Board::placeMines(int mCount)
-{
-    if (width*height <= mCount) throw TooManyMinesException("Board has to have at least 1 empty tile.");
-    clearBoard(); // first clear the board in order to set-up new mines
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<> wDistr(0, width - 1);
-    std::uniform_int_distribution<> hDistr(0, height - 1);
-    for (int i = 0; i < mCount; i++) {
-        bool minePlaced = false;
-        while (minePlaced != true) {
-            int randomCol = wDistr(gen);
-            int randomRow = hDistr(gen);
-            if (board_data[randomRow][randomCol] == EMPTY_TILE) {
-                placeSingleMine(randomRow, randomCol);
-                minePlaced = true;
-            }
+void Board::initEmptyTiles(Coord* emptyTiles) {
+    int counter = 0;
+    for (int i = 0; i < height; ++i) {
+        for (int j = 0; j < width; ++j) {
+            emptyTiles[counter++] = { j, i };
         }
     }
+}
+
+void Board::placeMines(int mCount) {
+    if (width * height <= mCount) throw TooManyMinesException("Board has to have at least 1 empty tile.");
+    clearBoard();
+
+    Coord* emptyTiles = new Coord[width * height];
+    initEmptyTiles(emptyTiles);
+    int remainingTiles = width * height;
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> distr(0, remainingTiles - 1);
+    std::shuffle(emptyTiles, width*height + emptyTiles, gen);
+
+    for (int i = 0; i < mCount; ++i) {
+        int row = emptyTiles[i].y;
+        int col = emptyTiles[i].x;
+        placeSingleMine(row, col);
+
+        // Move the last element to the position of the placed mine and reduce the pool size
+    }
+
+    delete[] emptyTiles;
     mineCount = mCount;
 }
 
