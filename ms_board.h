@@ -16,6 +16,12 @@ public:
         : std::runtime_error(message) {}
 };
 
+class TooManyMinesException : public std::runtime_error {
+public:
+    TooManyMinesException(const std::string& message)
+        : std::runtime_error(message) {}
+};
+
 struct Coord {
     int x;
     int y;
@@ -55,6 +61,7 @@ public:
     bool isMine(int row, int col); // return true if tile on (x, y) is a mine
     bool isValidTile(int row, int col); // return if a tile exists on a board
 
+    int countAllOfType(char type) const;
     Coord* findAllOfType(char type) const;
     void printAllOfType(char type) const;
 

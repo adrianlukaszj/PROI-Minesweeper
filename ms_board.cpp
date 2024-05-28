@@ -50,8 +50,20 @@ int Board::countAdjacentMines(int row, int col)
     return mCounter;
 }
 
+int Board::countAllOfType(char type) const
+{
+    int counter = 0;
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            if (board_data[i][j] == type) counter++;
+        }
+    }
+    return counter;
+}
+
 void Board::placeMines(int mCount)
 {
+    if (width*height <= mCount) throw TooManyMinesException("Board has to have at least 1 empty tile.");
     clearBoard(); // first clear the board in order to set-up new mines
     std::random_device rd;
     std::mt19937 gen(rd());
