@@ -178,26 +178,28 @@ std::ostream& operator<<(std::ostream& os, const Coord& coord)
 Coord* Board::findAllOfType(char type) const
 {
     int counter = 0;
-    Coord* mineCoordinates = new Coord[mineCount];
+    int amount = countAllOfType(type);
+    Coord* typeCoordinates = new Coord[amount];
         for (int i = 0; i < getHeight(); i++) {
             for (int j = 0; j < getWidth(); j++) {
                 if (board_data[i][j] == type) {
-                    mineCoordinates[counter].y = i;
-                    mineCoordinates[counter].x = j;
+                    typeCoordinates[counter].y = i;
+                    typeCoordinates[counter].x = j;
                     counter++;
                 }
-            if (counter == mineCount) return mineCoordinates;
+            if (counter == amount) return typeCoordinates;
         }
     }
-    return mineCoordinates;
+    return typeCoordinates;
 }
 
 void Board::printAllOfType(char type) const
 {
     if (mineCount == 0) return;
-    Coord* mineCoordinates = findAllOfType(MINE_TILE);
-    for (int c = 0; c < mineCount; c++) {
+    Coord* mineCoordinates = findAllOfType(type);
+    for (int c = 0; c < countAllOfType(type); c++) {
         std::cout << mineCoordinates[c];
     }
+    std::cout << '\n';
 }
 

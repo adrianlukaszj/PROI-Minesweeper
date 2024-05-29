@@ -305,9 +305,5 @@ TEST(randomizeBoardTest, test1)
     Board brd(10, 10);
     brd.randomizeBoard(6);
     std::cout << brd << '\n';
-    brd.randomizeBoard(90);
-    std::cout << brd << '\n';
-    Board brd1(30, 30);
-    brd1.randomizeBoard(300);
-    std::cout << brd1 << '\n';
+    brd.printAllOfType(EMPTY_TILE);
 } */
