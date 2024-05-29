@@ -195,10 +195,10 @@ Coord* Board::findAllOfType(char type) const
 
 void Board::printAllOfType(char type) const
 {
-    if (mineCount == 0) return;
-    Coord* mineCoordinates = findAllOfType(type);
+    if (type == MINE_TILE && mineCount == 0) return;
+    Coord* typeCoordinates = findAllOfType(type);
     for (int c = 0; c < countAllOfType(type); c++) {
-        std::cout << mineCoordinates[c];
+        std::cout << typeCoordinates[c];
     }
     std::cout << '\n';
 }
