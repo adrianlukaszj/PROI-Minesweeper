@@ -12,9 +12,14 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
-set(PROJECT_SOURCES ms_board.h ms_board.cpp)
+find_package(Curses REQUIRED)
+include_directories(${CURSES_INCLUDE_DIR})
 
-add_executable(main ms_main.cpp ${PROJECT_SOURCES} )
+set(PROJECT_SOURCES ms_board.h ms_board.cpp ms_draw.h ms_draw.cpp)
+
+add_executable(main ms_main.cpp ${PROJECT_SOURCES})
+target_link_libraries(main ${CURSES_LIBRARIES})
+
 add_executable(ms_gtests ms_tests.cpp ${PROJECT_SOURCES})
 
-target_link_libraries(ms_gtests PUBLIC gtest_main)
+target_link_libraries(ms_gtests PUBLIC gtest_main ${CURSES_LIBRARIES})
