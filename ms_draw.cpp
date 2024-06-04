@@ -79,7 +79,7 @@ void correct_character(int i, int j, char char_tile, WINDOW *win){
 }
 
 void draw_board(){
-    Board brd(10, 10);
+    Board brd(15, 10);
     brd.placeMineUpdate(2, 4);
     brd.placeMineUpdate(5, 7);
     brd.placeMineUpdate(2, 3);
@@ -101,8 +101,8 @@ void draw_board(){
     init_pair(8, COLOR_CYAN, COLOR_BLACK);
     init_pair(9, COLOR_CYAN, COLOR_BLACK);
     
-    int height = brd.getHeight();
-    int width = brd.getWidth();
+    int height = brd.getWidth();
+    int width = brd.getHeight();
     int ch;
     int board_x = 3;
     int board_y = 1;
