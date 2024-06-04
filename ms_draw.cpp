@@ -104,10 +104,10 @@ void draw_board(){
     int height = brd.getWidth();
     int width = brd.getHeight();
     int ch;
-    int board_x = 3;
+    int board_x = 2;
     int board_y = 1;
 
-    int x = 0, y = 1;
+    int x = 0, y = 0;
     mvprintw(0, 0, "Move with arrow keys, press 'q' to quit, press space to select a tile.");
 
 
