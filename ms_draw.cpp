@@ -123,8 +123,9 @@ void draw_board(){
     }
     refresh();
     wrefresh(win);
+    bool playing = true;
 
-    while((ch = getch()) != 'q') { // Quit the loop if 'q' is pressed
+    while((ch = getch()) != 'q' && playing) { // Quit the loop if 'q' is pressed
         correct_character(y, x, brd.getTile(x, y), win); // Replace the colored '.' with a normal '.'
         switch(ch) {
             case KEY_UP:
@@ -142,6 +143,11 @@ void draw_board(){
             case ' ':
                 //dorobić funkcje tutaj
                 //brb.something
+                brd.getTile(x, y);
+                if (brd.getTile(x, y) == 'X'){
+                    playing = false;
+                    mvprintw(0, 0, "You lost, try again, press any key to start again                                               ");
+                }
                 for(int i = 0; i < height; i++) {
                     for(int j = 0; j < width; j++) {
                         char char_tile = brd.getTile(j, i);
@@ -164,6 +170,6 @@ void draw_board(){
     }
 
     endwin(); // Clean up and close the window
-    
+    main_menu();
     return;
 }
