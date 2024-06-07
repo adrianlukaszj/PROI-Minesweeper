@@ -35,11 +35,14 @@ void Game::clickTile(int x, int y){
     clicksLeft--;
 
     if(tile == EMPTY_TILE){
-        for(int i = -1; i <= 1; i++){
-            for (int j = -1; j <= 1; j++){
-                clickTile(y+i, x+j);
-            }
-        }
+        clickTile(x-1,y-1);
+        clickTile(x-1,y);
+        clickTile(x-1,y+1);
+        clickTile(x,y-1);
+        clickTile(x,y+1);
+        clickTile(x+1,y-1);
+        clickTile(x+1,y);
+        clickTile(x+1,y+1);
     }
     else if(tile == MINE_TILE){
         clicksLeft = -1;
