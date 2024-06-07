@@ -1,7 +1,12 @@
 #include <iostream>
 #include <ncurses.h>
-#include "ms_board.h"
+#include <cstring>
+#include "ms_game.h"
 
-void main_menu();
+void mainMenu();
 
-void draw_board();
+void difficultyMenu();
+
+void customMenu();
+
+void drawGame(int height, int width, int minesCount);

@@ -1,7 +1,6 @@
 #include "ms_draw.h"
-#include <ncurses.h>
 
-void main_menu(){
+void mainMenu(){
     
     initscr(); // Initialize the window
     noecho(); // Don't echo any keypresses
@@ -33,9 +32,13 @@ void main_menu(){
         ch = getch();
 
         switch(ch) {
+            case 'W':
+            case 'w':
             case KEY_UP:
                 selected = 8;
                 break;
+            case 'S':
+            case 's':
             case KEY_DOWN:
                 selected = 9;
                 break;
@@ -44,6 +47,7 @@ void main_menu(){
                 quit = true;
                 break;
             case 'q':
+            case 'Q':
                 endwin();
                 return;
         }
@@ -51,7 +55,7 @@ void main_menu(){
     clear();
     endwin();
     if (selected == 8){
-        draw_board();
+        difficultyMenu();
     }
     else if (selected == 9){
         return;
@@ -59,7 +63,136 @@ void main_menu(){
     return;
 }
 
-void correct_character(int i, int j, char char_tile, WINDOW *win){
+void difficultyMenu(){
+    initscr(); // Initialize the window
+    noecho(); // Don't echo any keypresses
+    curs_set(FALSE); // Don't display a cursor
+    keypad(stdscr, TRUE); // Enable special keys
+    start_color(); // Start color functionality
+
+    init_pair(1, COLOR_BLACK, COLOR_WHITE); // Initialize a color pair
+    init_pair(2, COLOR_GREEN, COLOR_BLACK);
+
+    int ch;
+    bool quit = false;
+    int selected = 8;
+
+    const char* options[5] = {"1. Easy", "2. Medium", "3. Hard", "4. Custom", "5. Back"};
+
+    while(!quit) {
+        clear();
+
+        mvprintw(1, 3, "___  ________ _   _  _____ _____  _    _ _____ ___________ ___________ ");
+        mvprintw(2, 3, "|  \\/  |_   _| \\ | ||  ___/  ___|| |  | |  ___|  ___| ___ \\  ___| ___ \\");
+        mvprintw(3, 3, "| .  . | | | |  \\| || |__ \\ `--. | |  | | |__ | |__ | |_/ / |__ | |_/ /");
+        mvprintw(4, 3, "| |\\/| | | | | . ` ||  __| `--. \\| |/\\| |  __||  __||  __/|  __||    / ");
+        mvprintw(5, 3, "| |  | |_| |_| |\\  || |___/\\__/ /\\  /\\  / |___| |___| |   | |___| |\\ \\ ");
+        mvprintw(6, 3, "\\_|  |_/\\___/\\_| \\_/\\____/\\____/  \\/  \\/\\____/\\____/\\_|   \\____/\\_| \\_|");
+
+        mvprintw(8, 35, options[0]);
+        mvprintw(9, 35, options[1]);
+        mvprintw(10, 35, options[2]);
+        mvprintw(11, 35, options[3]);
+        mvprintw(12, 35, options[4]);
+
+        mvchgat(selected, 35, strlen(options[selected-8]), A_REVERSE, 0, NULL);
+        refresh();
+
+        ch = getch();
+
+        switch(ch) {
+            case 'W':
+            case 'w':
+            case KEY_UP:
+                if(selected > 8) selected--;
+                break;
+            case 'S':
+            case 's':
+            case KEY_DOWN:
+                if(selected < 12) selected++;
+                break;
+            case ' ':
+            case '\n':
+                quit = true;
+                break;
+            case 'q':
+            case 'Q':
+                endwin();
+                return;
+        } 
+    }
+    clear();
+    endwin();
+    if (selected == 8){
+        drawGame(9, 9, 10);
+    }
+    else if (selected == 9){
+        drawGame(16, 16, 40);
+    }
+    else if (selected == 10){
+        drawGame(16, 30, 99);
+    }
+    else if (selected == 11){
+        customMenu();
+    }
+    else if (selected == 12){
+        mainMenu();
+    }
+    return;
+}
+
+void customMenu() {
+    int height, width, minesCount;
+    initscr(); // Initialize the window
+    cbreak(); // Disable line buffering
+    keypad(stdscr, TRUE); // Enable special keys
+    echo(); // Don't echo any keypresses
+    curs_set(1); // Make the cursor visible
+
+    char input[6];
+
+    mvprintw(1, 1, "Enter the height (9-30): ");
+    getnstr(input, 2);
+    height = strtol(input, NULL, 10);
+
+    mvprintw(2, 1, "Enter the width: (9-30): ");
+    getnstr(input, 2);
+    width = strtol(input, NULL, 10);
+
+    mvprintw(3, 1, "Enter the number of mines: ");
+    getnstr(input, 3);
+    minesCount = strtol(input, NULL, 10);
+
+    if (height == 0 || width == 0 || minesCount == 0 || height > 30 || width > 30 || minesCount > height*width || height < 9 || width < 9 || minesCount < 2) {
+        if (height == 0 || width == 0 || minesCount == 0)
+            mvprintw(5, 1, "Invalid input. Please enter only integers. Press any key to try again. Press 'q' to go back.");
+        else if (height > 30 || width > 30 || height < 9 || width < 9)
+            mvprintw(5, 1, "Invalid input. Please enter integers within the range. Press any key to try again. Press 'q' to go back.");
+        else if (minesCount > height*width || minesCount < 2)
+            mvprintw(5, 1, "Invalid input. Number of mines must be between 2 and height*width. Press any key to try again. Press 'q' to go back.");
+        else
+            mvprintw(5, 1, "Invalid input.");
+        refresh();
+        char key = getch();
+        endwin();
+        clear();
+        if (key == 'q' || key == 'Q'){
+            mainMenu();
+            return;
+        }else{
+            customMenu();
+            return;
+        }
+    }
+
+    curs_set(0); // Make the cursor invisible
+    clear(); // Clear the screen
+    endwin(); // End the window
+    drawGame(height, width, minesCount);
+    return;
+}
+
+void printColloredChar(int i, int j, char char_tile, WINDOW *win){
     if (char_tile == '.') {
         mvwaddch(win, i+1, j*2+1, ACS_BULLET);
     }
@@ -69,21 +202,22 @@ void correct_character(int i, int j, char char_tile, WINDOW *win){
         wattroff(win, COLOR_PAIR(char_tile+1-'0'));
     }
     else if (char_tile == 'X'){
+        wattron(win, COLOR_PAIR(6));
         mvwaddch(win, i+1, j*2+1, 'X');
+        wattroff(win, COLOR_PAIR(6));
+    }
+    else if (char_tile == 'F'){
+        wattron(win, COLOR_PAIR(5));
+        mvwaddch(win, i+1, j*2+1, char_tile);
+        wattroff(win, COLOR_PAIR(5));
     }
     else{
-        wattron(win, COLOR_PAIR(2));
         mvwaddch(win, i+1, j*2+1, ACS_DIAMOND);
-        wattroff(win, COLOR_PAIR(2));
     }
 }
 
-void draw_board(){
-    Board brd(15, 10);
-    brd.placeMineUpdate(2, 4);
-    brd.placeMineUpdate(5, 7);
-    brd.placeMineUpdate(2, 3);
-    brd.placeMineUpdate(3, 5);
+void drawGame(int height, int width, int minesCount){
+    Game brd(height, width, minesCount);
 
     initscr(); // Initialize the window
     noecho(); // Don't echo any keypresses
@@ -100,9 +234,17 @@ void draw_board(){
     init_pair(7, COLOR_CYAN, COLOR_BLACK);
     init_pair(8, COLOR_CYAN, COLOR_BLACK);
     init_pair(9, COLOR_CYAN, COLOR_BLACK);
+    init_pair(10, COLOR_GREEN, COLOR_WHITE); // Initialize a color pair
+    init_pair(11, COLOR_RED, COLOR_WHITE);
+    init_pair(12, COLOR_BLUE, COLOR_WHITE);
+    init_pair(13, COLOR_YELLOW, COLOR_WHITE);
+    init_pair(14, COLOR_MAGENTA, COLOR_WHITE);
+    init_pair(15, COLOR_CYAN, COLOR_WHITE);
+    init_pair(16, COLOR_CYAN, COLOR_WHITE);
+    init_pair(17, COLOR_CYAN, COLOR_WHITE);
+    init_pair(18, COLOR_CYAN, COLOR_WHITE);
     
-    int height = brd.getWidth();
-    int width = brd.getHeight();
+
     int ch;
     int board_x = 2;
     int board_y = 1;
@@ -117,8 +259,8 @@ void draw_board(){
     // Print the board
     for(int i = 0; i < height; i++) {
         for(int j = 0; j < width; j++) {
-            char char_tile = brd.getTile(j, i);
-            correct_character(i, j, brd.getTile(j, i), win);
+            char char_tile = brd.getTileChar(j, i);
+            printColloredChar(i, j, brd.getTileChar(j, i), win);
         }
     }
     refresh();
@@ -126,50 +268,98 @@ void draw_board(){
     bool playing = true;
 
     while((ch = getch()) != 'q' && playing) { // Quit the loop if 'q' is pressed
-        correct_character(y, x, brd.getTile(x, y), win); // Replace the colored '.' with a normal '.'
+        printColloredChar(y, x, brd.getTileChar(x, y), win); // Replace the colored '.' with a normal '.'
         switch(ch) {
+            case 'Q':
+                playing = false;
+                break;
+            case 'w':
+            case 'W':
             case KEY_UP:
                 if(y > 0) y--;
                 break;
+            case 's':
+            case 'S':
             case KEY_DOWN:
                 if(y < height-1) y++;
                 break;
+            case 'a':
+            case 'A':
             case KEY_LEFT:
                 if(x > 0) x--;
                 break;
+            case 'd':
+            case 'D':
             case KEY_RIGHT:
                 if(x < width-1) x++;
                 break;
+            case 'F':
+            case 'f':
+                brd.switchFlag(x, y);
+                printColloredChar(y, x, brd.getTileChar(x, y), win);
+                break;
+            case '\n':
             case ' ':
-                //dorobić funkcje tutaj
-                //brb.something
-                brd.getTile(x, y);
-                if (brd.getTile(x, y) == 'X'){
+                brd.clickTile(x, y);
+                if (brd.getTileChar(x, y) == 'X'){
                     playing = false;
                     mvprintw(0, 0, "You lost, try again, press any key to start again                                               ");
                 }
+                if(brd.getGameStatus() > 0){
+                    playing = false;
+                    mvprintw(0, 0, "You won, press any key to start again                                               ");
+                    brd.uncoverAllMines();
+                }
+                if(brd.getGameStatus() < 0){
+                    playing = false;
+                    mvprintw(0, 0, "You lost, press any key to start again                                               ");
+                    brd.uncoverAllMines();
+                }
                 for(int i = 0; i < height; i++) {
                     for(int j = 0; j < width; j++) {
-                        char char_tile = brd.getTile(j, i);
-                        correct_character(i, j, brd.getTile(j, i), win);
+                        char char_tile = brd.getTileChar(j, i);
+                        printColloredChar(i, j, brd.getTileChar(j, i), win);
                     }
                 }
                 break;
         }
-        wattron(win, COLOR_PAIR(1)); // Turn on color pair 1
-        char char_tile = brd.getTile(x, y);
+        //wattron(win, COLOR_PAIR(1)); // Turn on color pair 1
+        char char_tile = brd.getTileChar(x, y);
         if (char_tile == '.') {
+            wattron(win, COLOR_PAIR(1));
             mvwaddch(win, y+1, x*2+1, ACS_BULLET);
+            wattroff(win, COLOR_PAIR(1));
+        }
+        else if (char_tile == '#'){
+            wattron(win, COLOR_PAIR(1));
+            mvwaddch(win, y+1, x*2+1, ACS_DIAMOND);
+            wattroff(win, COLOR_PAIR(1));
+        }
+        else if (char_tile <= '9' && char_tile > '0'){
+            wattron(win, COLOR_PAIR(char_tile+9-'0'));
+            mvwaddch(win, y+1, x*2+1, char_tile);
+            wattroff(win, COLOR_PAIR(char_tile+9-'0'));
+        }
+        else if (char_tile == 'X'){
+            wattron(win, COLOR_PAIR(14));
+            mvwaddch(win, y+1, x*2+1, 'X');
+            wattroff(win, COLOR_PAIR(14));
+        }
+        else if (char_tile == 'F'){
+            wattron(win, COLOR_PAIR(13));
+            mvwaddch(win, y+1, x*2+1, char_tile);
+            wattroff(win, COLOR_PAIR(13));
         }
         else{
-            mvwaddch(win, y+1, x*2+1, char_tile);
+            wattron(win, COLOR_PAIR(1));
+            mvwaddch(win, y+1, x*2+1, ACS_DIAMOND);
+            wattroff(win, COLOR_PAIR(1));
         }
-        wattroff(win, COLOR_PAIR(1)); // Turn off color pair 1
         wrefresh(win); // Refresh the window
 
     }
 
     endwin(); // Clean up and close the window
-    main_menu();
+    mainMenu();
     return;
 }
