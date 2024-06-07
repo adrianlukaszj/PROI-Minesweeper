@@ -200,6 +200,7 @@ void Board::printAllOfType(char type) const
     for (int c = 0; c < countAllOfType(type); c++) {
         std::cout << typeCoordinates[c];
     }
+    delete[] typeCoordinates;
     std::cout << '\n';
 }
 
