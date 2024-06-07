@@ -1,14 +1,15 @@
 #include "ms_board.h"
-#include "ms_draw.h"
 
 class Game{
-    Board* board;
+    Board* brd;
     int clicksLeft;
     char** screen;
 public:
-    void startGame();
+    Game(int height, int width, int minesCount);
+    ~Game();
     void clickTile(int x, int y);
     void switchFlag(int x, int y);
     char getTileChar(int x, int y) const;
+    void uncoverAllMines();
     int getGameStatus() const;
 };

@@ -15,7 +15,7 @@ FetchContent_MakeAvailable(googletest)
 find_package(Curses REQUIRED)
 include_directories(${CURSES_INCLUDE_DIR})
 
-set(PROJECT_SOURCES ms_board.h ms_board.cpp ms_draw.h ms_draw.cpp)
+set(PROJECT_SOURCES ms_board.h ms_board.cpp ms_draw.h ms_draw.cpp ms_game.h ms_game.cpp)
 
 add_executable(main ms_main.cpp ${PROJECT_SOURCES})
 target_link_libraries(main ${CURSES_LIBRARIES})
