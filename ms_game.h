@@ -11,5 +11,6 @@ public:
     void switchFlag(int x, int y);
     char getTileChar(int x, int y) const;
     void uncoverAllMines();
+    int flagsLeft();
     int getGameStatus() const;
 };
