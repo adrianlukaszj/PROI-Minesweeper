@@ -163,13 +163,13 @@ void customMenu() {
     getnstr(input, 3);
     minesCount = strtol(input, NULL, 10);
 
-    if (height == 0 || width == 0 || minesCount == 0 || height > 30 || width > 30 || minesCount > height*width || height < 9 || width < 9 || minesCount < 2) {
+    if (height == 0 || width == 0 || minesCount == 0 || height > 30 || width > 30 || minesCount >= height*width || height < 9 || width < 9 || minesCount < 2) {
         if (height == 0 || width == 0 || minesCount == 0)
             mvprintw(5, 1, "Invalid input. Please enter only integers. Press any key to try again. Press 'q' to go back.");
         else if (height > 30 || width > 30 || height < 9 || width < 9)
             mvprintw(5, 1, "Invalid input. Please enter integers within the range. Press any key to try again. Press 'q' to go back.");
-        else if (minesCount > height*width || minesCount < 2)
-            mvprintw(5, 1, "Invalid input. Number of mines must be between 2 and height*width. Press any key to try again. Press 'q' to go back.");
+        else if (minesCount >= height*width || minesCount < 2)
+            mvprintw(5, 1, "Invalid input. Number of mines must be between 2 and (height*width)-1. Press any key to try again. Press 'q' to go back.");
         else
             mvprintw(5, 1, "Invalid input.");
         refresh();
