@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include <random>
 
@@ -43,10 +44,10 @@ public:
             throw InvalidDimensionException("Width / height invalid. Expected dimensions 9-30.");
         }
         // board_data.resize(height, std::vector<char>(width, '.'));
-        board_data = new char*[height + 1];
-        for (int i = 0; i <= height; i++) {
-            board_data[i] = new char[width + 1];
-            for (int j = 0; j <= width; j++) {
+        board_data = new char*[height];
+        for (int i = 0; i < height; i++) {
+            board_data[i] = new char[width];
+            for (int j = 0; j < width; j++) {
                 board_data[i][j] = EMPTY_TILE;
             }
         }
