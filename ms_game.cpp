@@ -77,7 +77,7 @@ int Game::flagsLeft(){
     int count = (*brd).countMines();
     for(int x = 0; x < (*brd).getWidth(); x++){
         for(int y = 0; y < (*brd).getHeight(); y++){
-            if ((*brd).getTile(y, x) == FLAG_TILE)
+            if (screen[y][x] == FLAG_TILE)
                 count--;
         }
     }

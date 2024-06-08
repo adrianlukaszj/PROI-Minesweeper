@@ -247,10 +247,11 @@ void drawGame(int height, int width, int minesCount){
 
     int ch;
     int board_x = 2;
-    int board_y = 1;
+    int board_y = 2;
 
     int x = 0, y = 0;
     mvprintw(0, 0, "Move with arrow keys, press 'q' to quit, press space to select a tile.");
+    mvprintw(1, 0, "Press F to set/remove a flag. Flags/mines left: %d", brd.flagsLeft());
 
 
     WINDOW *win = newwin(height+2, width*2+2, board_y, board_x);
@@ -297,6 +298,7 @@ void drawGame(int height, int width, int minesCount){
             case 'f':
                 brd.switchFlag(x, y);
                 printColloredChar(y, x, brd.getTileChar(x, y), win);
+                mvprintw(1, 0, "Press F to set/remove a flag. Flags/mines left: %d                  ", brd.flagsLeft());
                 break;
             case '\n':
             case ' ':
