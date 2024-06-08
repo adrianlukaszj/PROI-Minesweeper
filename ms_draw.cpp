@@ -91,11 +91,11 @@ void difficultyMenu(){
         mvprintw(5, 3, "| |  | |_| |_| |\\  || |___/\\__/ /\\  /\\  / |___| |___| |   | |___| |\\ \\ ");
         mvprintw(6, 3, "\\_|  |_/\\___/\\_| \\_/\\____/\\____/  \\/  \\/\\____/\\____/\\_|   \\____/\\_| \\_|");
 
-        mvprintw(8, 35, options[0]);
-        mvprintw(9, 35, options[1]);
-        mvprintw(10, 35, options[2]);
-        mvprintw(11, 35, options[3]);
-        mvprintw(12, 35, options[4]);
+        mvprintw(8, 35, "%s", options[0]);
+        mvprintw(9, 35, "%s", options[1]);
+        mvprintw(10, 35, "%s", options[2]);
+        mvprintw(11, 35, "%s", options[3]);
+        mvprintw(12, 35, "%s", options[4]);
 
         mvchgat(selected, 35, strlen(options[selected-8]), A_REVERSE, 0, NULL);
         refresh();
