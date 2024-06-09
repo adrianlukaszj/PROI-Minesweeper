@@ -2,16 +2,19 @@
 
 
 Game::Game(int height, int width, int minesCount){
+    // Create new board
     brd = new Board(height, width);
     (*brd).randomizeBoard(minesCount);
 
+    // When this reaches 0 the game is won
     clicksLeft = height*width - minesCount;
     
+    // Initialize screen display as fully hidden
     screen = new char*[height];
     for (int i = 0; i < height; i++) {
         screen[i] = new char[width];
         for (int j = 0; j < width; j++) {
-            screen[i][j] = '#';
+            screen[i][j] = HIDDEN_TILE;
         }
     }
 }
@@ -32,6 +35,7 @@ void Game::clickTile(int x, int y){
     screen[y][x] = tile;
     clicksLeft--;
 
+    // If clicked on empty tile, uncover all other empty tiles.
     if(tile == EMPTY_TILE){
         clickTile(x-1,y-1);
         clickTile(x-1,y);
@@ -43,6 +47,7 @@ void Game::clickTile(int x, int y){
         clickTile(x+1,y+1);
 
     }
+    // Game lost
     else if(tile == MINE_TILE){
         clicksLeft = -1;
     }
@@ -58,6 +63,7 @@ void Game::switchFlag(int x, int y){
         screen[y][x] = HIDDEN_TILE;
 }
 
+// tile that should be displayed on the screen for player to see
 char Game::getTileChar(int x, int y) const{
     return screen[y][x];
 }
@@ -71,6 +77,7 @@ void Game::uncoverAllMines(){
     }
 }
 
+// mineCount - flagsPut
 int Game::flagsLeft(){
     int count = (*brd).countMines();
     for(int x = 0; x < (*brd).getWidth(); x++){

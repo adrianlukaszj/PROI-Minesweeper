@@ -245,6 +245,7 @@ void drawGame(int height, int width, int minesCount){
     curs_set(FALSE); // Don't display a cursor
     keypad(stdscr, TRUE); // Enable special keys
     start_color(); // Start color functionality
+    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now(); // Setup timer
     timeout(300);
 
     // Initialize color pairs
@@ -293,7 +294,6 @@ void drawGame(int height, int width, int minesCount){
     refresh();
     wrefresh(win);
     bool playing = true;
-    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
 
     while((ch = getch()) != 'q' && playing) { // Quit the loop if 'q' is pressed
         printColloredChar(y, x, brd.getTileChar(x, y), win);
@@ -397,8 +397,10 @@ void drawGame(int height, int width, int minesCount){
             mvwaddch(win, y+1, x*2+1, ACS_DIAMOND);
             wattroff(win, COLOR_PAIR(1));
         }
+        // Update timer
         std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
         mvprintw(2, 0, "Elapsed time: %d                  ", int(std::chrono::duration_cast<std::chrono::seconds>(end - begin).count()));
+        
         wrefresh(win); // Refresh the window
 
     }
