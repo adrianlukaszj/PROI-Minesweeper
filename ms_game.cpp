@@ -71,6 +71,18 @@ void Game::uncoverAllMines(){
     }
 }
 
+int Game::flagsLeft(){
+    int count = (*brd).countMines();
+    for(int x = 0; x < (*brd).getWidth(); x++){
+        for(int y = 0; y < (*brd).getHeight(); y++){
+            if (screen[y][x] == FLAG_TILE)
+                count--;
+        }
+    }
+
+    return count;
+}
+
 // -1 = lost; 0 = ongoing; 1 = won
 int Game::getGameStatus() const{
     if (clicksLeft < 0)

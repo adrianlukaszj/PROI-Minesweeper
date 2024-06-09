@@ -7,6 +7,7 @@ void mainMenu(){
     curs_set(FALSE); // Don't display a cursor
     keypad(stdscr, TRUE); // Enable special keys
     start_color(); // Start color functionality
+    timeout(-1);
 
     init_pair(1, COLOR_BLACK, COLOR_WHITE); // Initialize a color pair
     init_pair(2, COLOR_GREEN, COLOR_BLACK);
@@ -76,6 +77,7 @@ void difficultyMenu(){
     curs_set(FALSE); // Don't display a cursor
     keypad(stdscr, TRUE); // Enable special keys
     start_color(); // Start color functionality
+    timeout(-1);
 
     init_pair(1, COLOR_BLACK, COLOR_WHITE); // Initialize a color pair
     init_pair(2, COLOR_GREEN, COLOR_BLACK);
@@ -161,6 +163,7 @@ void customMenu() {
     keypad(stdscr, TRUE); // Enable special keys
     echo(); // Write the user's input to the screen
     curs_set(1); // Make the cursor visible
+    timeout(-1);
 
     char input[6];
 
@@ -183,8 +186,8 @@ void customMenu() {
             mvprintw(5, 1, "Invalid input. Please enter only integers. Press any key to try again. Press 'q' to go back.");
         else if (height > 30 || width > 30 || height < 9 || width < 9)
             mvprintw(5, 1, "Invalid input. Please enter integers within the range. Press any key to try again. Press 'q' to go back.");
-        else if (minesCount > height*width || minesCount < 2)
-            mvprintw(5, 1, "Invalid input. Number of mines must be between 2 and height*width. Press any key to try again. Press 'q' to go back.");
+        else if (minesCount >= height*width || minesCount < 2)
+            mvprintw(5, 1, "Invalid input. Number of mines must be between 2 and (height*width)-1. Press any key to try again. Press 'q' to go back.");
         else
             mvprintw(5, 1, "Invalid input.");
         refresh();
@@ -242,6 +245,7 @@ void drawGame(int height, int width, int minesCount){
     curs_set(FALSE); // Don't display a cursor
     keypad(stdscr, TRUE); // Enable special keys
     start_color(); // Start color functionality
+    timeout(300);
 
     // Initialize color pairs
     init_pair(1, COLOR_BLACK, COLOR_WHITE);
@@ -267,10 +271,12 @@ void drawGame(int height, int width, int minesCount){
     int ch;
     // Set the board's position
     int board_x = 2;
-    int board_y = 1;
+    int board_y = 3;
 
     int x = 0, y = 0;
-    mvprintw(0, 0, "Move with arrow keys or wsad, press 'q' to quit, press space or enter to select a tile.");
+    mvprintw(0, 0, "Move with arrow keys, press 'q' to quit, press space to select a tile.");
+    mvprintw(1, 0, "Press F to set/remove a flag. Flags/mines left: %d", brd.flagsLeft());
+    mvprintw(2, 0, "Elapsed time: 0");
 
     // Create a window for the board
     WINDOW *win = newwin(height+2, width*2+2, board_y, board_x);
@@ -287,6 +293,7 @@ void drawGame(int height, int width, int minesCount){
     refresh();
     wrefresh(win);
     bool playing = true;
+    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
 
     while((ch = getch()) != 'q' && playing) { // Quit the loop if 'q' is pressed
         printColloredChar(y, x, brd.getTileChar(x, y), win);
@@ -320,6 +327,7 @@ void drawGame(int height, int width, int minesCount){
             case 'F':
                 brd.switchFlag(x, y);
                 printColloredChar(y, x, brd.getTileChar(x, y), win);
+                mvprintw(1, 0, "Press F to set/remove a flag. Flags/mines left: %d                  ", brd.flagsLeft());
                 break;
             // Click the selected tile
             case '\n':
@@ -327,16 +335,22 @@ void drawGame(int height, int width, int minesCount){
                 brd.clickTile(x, y);
                 if (brd.getTileChar(x, y) == MINE_TILE){
                     playing = false;
+                    timeout(-1);
                     mvprintw(0, 0, "You lost, try again, press any key to start again                                               ");
+                    mvprintw(1, 0, "                                                                                                        ");
                 }
                 if(brd.getGameStatus() > 0){
                     playing = false;
-                    mvprintw(0, 0, "You won, press any key to start again                                               ");
+                    timeout(-1);
+                    mvprintw(0, 0, "You won! Press any key to start again                                               ");
+                    mvprintw(1, 0, "                                                                                                        ");
                     brd.uncoverAllMines();
                 }
                 if(brd.getGameStatus() < 0){
                     playing = false;
+                    timeout(-1);
                     mvprintw(0, 0, "You lost, press any key to start again                                               ");
+                    mvprintw(1, 0, "                                                                                                        ");
                     brd.uncoverAllMines();
                 }
                 // Print the entire board to reflect the changes
@@ -383,6 +397,8 @@ void drawGame(int height, int width, int minesCount){
             mvwaddch(win, y+1, x*2+1, ACS_DIAMOND);
             wattroff(win, COLOR_PAIR(1));
         }
+        std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+        mvprintw(2, 0, "Elapsed time: %d                  ", int(std::chrono::duration_cast<std::chrono::seconds>(end - begin).count()));
         wrefresh(win); // Refresh the window
 
     }

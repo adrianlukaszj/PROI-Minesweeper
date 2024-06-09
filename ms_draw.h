@@ -1,6 +1,7 @@
 #include <iostream>
 #include <ncurses.h>
 #include <cstring>
+#include <chrono>
 #include "ms_game.h"
 
 // function drawing the main menu
