@@ -274,7 +274,7 @@ void drawGame(int height, int width, int minesCount){
     int board_y = 3;
 
     int x = 0, y = 0;
-    mvprintw(0, 0, "Move with arrow keys, press 'q' to quit, press space to select a tile.");
+    mvprintw(0, 0, "Move with arrow keys or wsad, press 'q' to quit, press space or enter to select a tile.");
     mvprintw(1, 0, "Press F to set/remove a flag. Flags/mines left: %d", brd.flagsLeft());
     mvprintw(2, 0, "Elapsed time: 0");
 
@@ -327,7 +327,7 @@ void drawGame(int height, int width, int minesCount){
             case 'F':
                 brd.switchFlag(x, y);
                 printColloredChar(y, x, brd.getTileChar(x, y), win);
-                mvprintw(1, 0, "Press F to set/remove a flag. Flags/mines left: %d                  ", brd.flagsLeft());
+                mvprintw(1, 0, "Press F to set/remove a flag. Flags/mines left: %d                                       ", brd.flagsLeft());
                 break;
             // Click the selected tile
             case '\n':
@@ -336,21 +336,21 @@ void drawGame(int height, int width, int minesCount){
                 if (brd.getTileChar(x, y) == MINE_TILE){
                     playing = false;
                     timeout(-1);
-                    mvprintw(0, 0, "You lost, try again, press any key to start again                                               ");
-                    mvprintw(1, 0, "                                                                                                        ");
+                    mvprintw(0, 0, "You lost, try again, press any key to start again                                                                                 ");
+                    mvprintw(1, 0, "                                                                                                                                  ");
                 }
                 if(brd.getGameStatus() > 0){
                     playing = false;
                     timeout(-1);
-                    mvprintw(0, 0, "You won! Press any key to start again                                               ");
-                    mvprintw(1, 0, "                                                                                                        ");
+                    mvprintw(0, 0, "You won! Press any key to start again                                                                                             ");
+                    mvprintw(1, 0, "                                                                                                                                  ");
                     brd.uncoverAllMines();
                 }
                 if(brd.getGameStatus() < 0){
                     playing = false;
                     timeout(-1);
-                    mvprintw(0, 0, "You lost, press any key to start again                                               ");
-                    mvprintw(1, 0, "                                                                                                        ");
+                    mvprintw(0, 0, "You lost, press any key to start again                                                                                            ");
+                    mvprintw(1, 0, "                                                                                                                                  ");
                     brd.uncoverAllMines();
                 }
                 // Print the entire board to reflect the changes
