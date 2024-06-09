@@ -1,7 +1,5 @@
 #include "ms_game.h"
 
-#define HIDDEN_TILE '#'
-#define FLAG_TILE 'F'
 
 Game::Game(int height, int width, int minesCount){
     brd = new Board(height, width);

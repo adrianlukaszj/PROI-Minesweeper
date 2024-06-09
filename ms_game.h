@@ -1,5 +1,8 @@
 #include "ms_board.h"
 
+#define HIDDEN_TILE '#'
+#define FLAG_TILE 'F'
+
 class Game{
     Board* brd;
     int clicksLeft;
