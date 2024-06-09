@@ -1,6 +1,7 @@
 #include <iostream>
 #include <random>
 #include "ms_board.h"
+#include "ms_game.h"
 #include <gtest/gtest.h>
 
 #define EMPTY_TILE '.'
@@ -212,6 +213,8 @@ TEST(countAdjacentMinesTest, placeRandomMine)
     int bomb_x = coordinates[0].x;
     if (brd.isValidTile(bomb_y, bomb_x - 1)) ASSERT_EQ(brd.countAdjacentMines(bomb_y, bomb_x - 1), 1);
     else if (brd.isValidTile(bomb_y, bomb_x + 1)) ASSERT_EQ(brd.countAdjacentMines(bomb_y, bomb_x + 1), 1);
+
+    delete coordinates;
 }
 
 TEST(updateTileTest, tileAssertionClearUpdate)
@@ -263,6 +266,8 @@ TEST(updateBoardInfoTest, randMineCoordinateTest)
     for (int i = 0; i < 3; i++) {
         ASSERT_EQ(brd.isMine(coords[i].y, coords[i].x), true); // this checks findAllMines functioniality
     }
+
+    delete coords;
 }
 
 TEST(updateBoardInfoTest, placeMinesTest)
@@ -279,6 +284,8 @@ TEST(updateBoardInfoTest, placeMinesTest)
     ASSERT_EQ(brd.getTile(2, 2), EMPTY_TILE);
     brd.updateBoardInfo();
     ASSERT_EQ(brd.getTile(3, 3), '1');
+
+    delete coords;
 }
 
 TEST(randomizeBoardTest, test1)
@@ -299,6 +306,95 @@ TEST(randomizeBoardTest, test1)
     }
 }
 
+TEST(gameTest, gameConstructor){
+    Game game(20, 15, 5);
+
+    for(int x = 0; x < 15; x++){
+        for(int y = 0; y < 20; y++){
+            ASSERT_EQ(game.getTileChar(x, y), '#');
+        }
+    }
+
+    ASSERT_EQ(game.getGameStatus(), 0);
+}
+
+TEST(gameTest, flagSwitch){
+    Game game(20, 15, 5);
+
+    game.switchFlag(10, 10);
+    game.switchFlag(5, 10);
+    game.switchFlag(1, 1);
+    ASSERT_EQ(game.getTileChar(10, 10), 'F');
+    ASSERT_EQ(game.getTileChar(10, 10), 'F');
+    ASSERT_EQ(game.getTileChar(10, 10), 'F');
+    game.switchFlag(1, 1);
+    ASSERT_EQ(game.getTileChar(1, 1), '#');
+}
+
+TEST(gameTest, uncoverMines){
+    Game game(30, 30, 14);
+
+    game.uncoverAllMines();
+    int count = 0;
+
+    for(int i = 0; i < 30; i++){
+        for(int j = 0; j < 30; j++){
+            if (game.getTileChar(i, j) == 'X')
+                count++;
+        }
+    }
+
+    ASSERT_EQ(count, 14);
+}
+
+TEST(gameTest, uncoverEmptyTiles){
+    Game game(30, 30, 0);
+
+    game.clickTile(0, 0);
+    int count = 0;
+
+    for(int i = 0; i < 30; i++){
+        for(int j = 0; j < 30; j++){
+            if (game.getTileChar(i, j) == EMPTY_TILE)
+                count++;
+        }
+    }
+
+    ASSERT_EQ(count, 900);
+}
+
+TEST(gameTest, winGame){
+    Game game(30, 30, 500);
+
+    game.uncoverAllMines();
+
+    ASSERT_EQ(game.getGameStatus(), 0);
+
+    for(int i = 0; i < 30; i++){
+        // Additional check but random, should pass majority of times
+        // ASSERT_EQ(game.getGameStatus(), 0);
+        for(int j = 0; j < 30; j++){
+            if (game.getTileChar(i, j) != 'X')
+                game.clickTile(i, j);
+        }
+    }
+
+    ASSERT_EQ(game.getGameStatus(), 1);
+}
+
+TEST(gameTest, looseGame){
+    Game game(30, 30, 20);
+
+    ASSERT_EQ(game.getGameStatus(), 0);
+
+    for(int i = 0; i < 30; i++){
+        for(int j = 0; j < 30; j++){
+            game.clickTile(i, j);
+        }
+    }
+
+    ASSERT_EQ(game.getGameStatus(), -1);
+}
 
 /* int main()
 {
