@@ -404,7 +404,8 @@ void drawGame(int height, int width, int minesCount){
         wrefresh(win); // Refresh the window
 
     }
-
+    
+    delwin(win); // Delete the window
     endwin(); // Clean up and close the window
     mainMenu(); // Return to the main menu
     return;
