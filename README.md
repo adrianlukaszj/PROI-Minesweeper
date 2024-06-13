@@ -1,6 +1,6 @@
 # Projekt Minesweeper
 
-**Autorzy:** *Mateusz Daszewski 327336, Jędrych Adrian 331382, Gołębiewski Aleksander*
+**Autorzy:** *Mateusz Daszewski 327336, Jędrych Adrian 331382, Gołębiewski Aleksander 331378*
 
 **Opis projektu:**
 
